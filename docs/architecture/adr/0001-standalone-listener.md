@@ -1,13 +1,14 @@
-# 0001: Keep WebSocket listeners independent of the Core process host
+# 0001: Keep WebSocket listeners independent of process plugins
 
 - Status: accepted
 - Date: 2026-10-06
 
 ## Context
 
-Core's gRPC process host supervises local plugins. It is not the application's distributed RPC
-system, and it has no browser-connection stream contract. Forwarding every WebSocket frame through
-that boundary would add a hop and couple listener availability to the plugin host.
+Orbit defines a gRPC process-plugin protocol for local capability calls, but the current Core
+package does not provide a Python process-host runtime. The protocol is not the application's
+distributed RPC system and it has no browser-connection stream contract. Forwarding every WebSocket
+frame through a process-plugin host would add a hop and couple listener availability to that host.
 
 ## Decision
 
@@ -21,4 +22,5 @@ provide identity, durable delivery, fanout, or service discovery.
 
 Deployments own service addressing, ingress behavior, TLS termination, and horizontal routing. The
 three implementations need a shared protocol-conformance suite before they can be described as
-interchangeable. Core's local process-plugin contract remains independent.
+interchangeable. The Orbit process-plugin protocol remains a separate local capability contract and
+requires a compatible external host.
