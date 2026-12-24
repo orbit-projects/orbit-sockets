@@ -21,8 +21,8 @@ WebSocket listener.
 ## WebSocket implementations
 
 The Python listener in `orbit-sockets` supports Python 3.11 through 3.14 and uses the `websockets`
-asyncio server. Install it with
-`python -m pip install 'orbit-sockets[websockets]'`:
+asyncio server. From the Orbit workspace root, install the local checkout and its optional dependency
+with `python -m pip install -e './orbit-sockets[websockets]'`:
 
 ```python
 from orbit_sockets import WebSocketServer, WebSocketServerSettings
